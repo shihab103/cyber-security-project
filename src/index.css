@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* বাটনের ওপর পানির ঢেউয়ের ঝলক */
+@keyframes waveShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: waveShimmer 1.6s infinite;
+}
+
+/* নিচ থেকে ওপরে উঠে আসা পানির বুদবুদ (Bubbles) */
+@keyframes riseBubble {
+  0% {
+    transform: translateY(100vh) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-120px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.bubble {
+  position: absolute;
+  bottom: -50px;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: riseBubble linear infinite;
+}
